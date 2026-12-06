@@ -71,8 +71,8 @@ seat seat0 xcursor_theme macos-tahoe-cursor 24
 
 ### Key bindings
 #
-# Los atajos de teclado viven en keybindings.conf.
-include keybindings.conf
+# Los atajos de teclado viven en config.d/keybindings.conf.
+include config.d/keybindings.conf
 
 #
 # Status Bar:
