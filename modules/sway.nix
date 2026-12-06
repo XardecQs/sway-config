@@ -15,9 +15,11 @@ in
     home = {
       packages = [
         pkgs.awww
+        pkgs.cliphist
         pkgs.rofi
         pkgs.sway
         pkgs.waybar
+        pkgs.wl-clipboard
         pkgs.zenity
       ];
 
