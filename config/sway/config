@@ -77,8 +77,8 @@ default_floating_border pixel 0
 
 ### Key bindings
 #
-# Los atajos de teclado viven en config.d/keybindings.conf.
-include config.d/keybindings.conf
+# La configuración adicional vive en config.d/*.conf.
+include config.d/*.conf
 
 #
 # Status Bar:

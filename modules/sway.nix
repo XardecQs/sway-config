@@ -13,12 +13,17 @@ in
     programs.foot.enable = true;
 
     home = {
-      packages = [ pkgs.sway ];
+      packages = [
+        pkgs.rofi
+        pkgs.sway
+      ];
 
       file = {
         ".config/sway".source = config.lib.file.mkOutOfStoreSymlink "${cfg.localPath}/config/sway";
 
         ".config/foot".source = config.lib.file.mkOutOfStoreSymlink "${cfg.localPath}/config/foot";
+
+        ".config/rofi".source = config.lib.file.mkOutOfStoreSymlink "${cfg.localPath}/config/rofi";
       };
     };
   };
