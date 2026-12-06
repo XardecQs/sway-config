@@ -64,6 +64,9 @@ input "type:keyboard" {
     xkb_layout "latam"
 }
 
+# Cursor de macOS Tahoe (igual que en GNOME).
+seat seat0 xcursor_theme macos-tahoe-cursor 32
+
 ### Key bindings
 #
 # Basics:
