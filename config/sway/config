@@ -60,6 +60,10 @@ set $menu wmenu-run
 # You can also configure each device individually.
 # Read `man 5 sway-input` for more information about this section.
 
+input "type:keyboard" {
+    xkb_layout "latam"
+}
+
 ### Key bindings
 #
 # Basics:
