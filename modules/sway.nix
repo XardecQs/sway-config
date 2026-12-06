@@ -16,6 +16,7 @@ in
       packages = [
         pkgs.rofi
         pkgs.sway
+        pkgs.waybar
       ];
 
       file = {
@@ -24,6 +25,8 @@ in
         ".config/foot".source = config.lib.file.mkOutOfStoreSymlink "${cfg.localPath}/config/foot";
 
         ".config/rofi".source = config.lib.file.mkOutOfStoreSymlink "${cfg.localPath}/config/rofi";
+
+        ".config/waybar".source = config.lib.file.mkOutOfStoreSymlink "${cfg.localPath}/config/waybar";
       };
     };
   };
