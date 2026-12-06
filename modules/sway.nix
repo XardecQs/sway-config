@@ -16,6 +16,7 @@ in
       packages = [
         pkgs.awww
         pkgs.cliphist
+        pkgs.pavucontrol
         pkgs.rofi
         pkgs.sway
         pkgs.waybar
