@@ -14,9 +14,11 @@ in
 
     home = {
       packages = [
+        pkgs.awww
         pkgs.rofi
         pkgs.sway
         pkgs.waybar
+        pkgs.zenity
       ];
 
       file = {
