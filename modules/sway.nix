@@ -10,11 +10,16 @@ let
 in
 {
   config = lib.mkIf cfg.enable {
-    home.packages = [ pkgs.sway ];
-
     programs.foot.enable = true;
 
-    home.file.".config/sway".source =
-      config.lib.file.mkOutOfStoreSymlink "${cfg.localPath}/config/sway";
+    home = {
+      packages = [ pkgs.sway ];
+
+      file = {
+        ".config/sway".source = config.lib.file.mkOutOfStoreSymlink "${cfg.localPath}/config/sway";
+
+        ".config/foot".source = config.lib.file.mkOutOfStoreSymlink "${cfg.localPath}/config/foot";
+      };
+    };
   };
 }
