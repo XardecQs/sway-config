@@ -24,7 +24,7 @@ ensure_daemon() {
 select_image() {
   zenity --file-selection \
     --title="Selecciona una imagen de fondo" \
-    --file-filter="Imágenes | *.jpeg *.jpg *.png *.gif *.pnm *.tga *.tiff *.webp *.bmp *.farbfeld" \
+    --file-filter="Imágenes | *.jpeg *.jpg *.png *.gif *.pnm *.tga *.tiff *.webp *.bmp *.farbfeld *.avif *.svg" \
     --filename="$IMAGE_DIR/"
 }
 
@@ -34,6 +34,7 @@ select_random_image() {
     -iname '*.jpeg' -o -iname '*.jpg' -o -iname '*.png' -o -iname '*.gif' \
     -o -iname '*.pnm' -o -iname '*.tga' -o -iname '*.tiff' -o -iname '*.webp' \
     -o -iname '*.bmp' -o -iname '*.farbfeld' \
+    -o -iname '*.avif' -o -iname '*.svg' \
     \) -print | shuf -n1)"
   [[ -n "$image" ]] || return 1
   printf '%s\n' "$image"

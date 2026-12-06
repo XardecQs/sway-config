@@ -7,6 +7,12 @@
 
 let
   cfg = config.programs.sway-nix;
+
+  # awww no habilita AVIF por defecto; image/avif-native usa dav1d.
+  awww = pkgs.awww.overrideAttrs (old: {
+    cargoBuildFeatures = (old.cargoBuildFeatures or [ ]) ++ [ "avif" ];
+    buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.dav1d ];
+  });
 in
 {
   config = lib.mkIf cfg.enable {
@@ -14,7 +20,7 @@ in
 
     home = {
       packages = [
-        pkgs.awww
+        awww
         pkgs.cliphist
         pkgs.pavucontrol
         pkgs.rofi
