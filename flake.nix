@@ -17,6 +17,11 @@
         sway-nix = ./modules/home-manager.nix;
       };
 
+      nixosModules = {
+        default = ./modules/nixos.nix;
+        sway-nix = ./modules/nixos.nix;
+      };
+
       formatter = forAllSystems (pkgs: pkgs.nixfmt);
 
       checks = forAllSystems (pkgs: {
