@@ -22,12 +22,18 @@ in
       packages = [
         awww
         pkgs.cliphist
+        pkgs.kdePackages.kdeconnect-kde
         pkgs.pavucontrol
+        pkgs.python3
         pkgs.rofi
         pkgs.sway
         pkgs.waybar
         pkgs.wl-clipboard
         pkgs.zenity
+
+        (pkgs.writeShellScriptBin "kdeconnect-sync" ''
+          exec ${pkgs.python3}/bin/python3 "$HOME/.config/sway/scripts/kdeconnect_sync.py" "$@"
+        '')
       ];
 
       file = {
@@ -39,6 +45,10 @@ in
 
         ".config/waybar".source = config.lib.file.mkOutOfStoreSymlink "${cfg.localPath}/config/waybar";
       };
+
+      activation.kdeconnectSync = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        ${pkgs.python3}/bin/python3 "${cfg.localPath}/config/sway/scripts/kdeconnect_sync.py" --quiet || true
+      '';
     };
   };
 }
