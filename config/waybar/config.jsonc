@@ -28,9 +28,9 @@
   },
 
   "clock": {
-    "format": "{:%H:%M}",
+    "format": "{:%I:%M %p}",
     "format-alt": "{:%Y-%m-%d}",
-    "tooltip-format": "{:%Y-%m-%d | %H:%M:%S}",
+    "tooltip-format": "{:%Y-%m-%d | %I:%M:%S %p}",
     "calendar": {
       "mode": "month",
       "mode-mon-col": 3,
