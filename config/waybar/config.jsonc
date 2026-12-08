@@ -7,8 +7,8 @@
   "reload_style_on_change": true,
   // Módulos en orden de izquierda a derecha
   "modules-left": ["sway/workspaces"],
-  "modules-center": ["sway/window"],
-  "modules-right": ["tray", "network", "pulseaudio", "battery", "clock"],
+  "modules-center": ["clock"],
+  "modules-right": ["tray", "network", "pulseaudio", "battery"],
 
   // --- Configuración individual de módulos ---
   "sway/workspaces": {
@@ -27,15 +27,6 @@
     }
   },
 
-  "sway/window": {
-    "max-length": 50,
-    "rewrite": {
-      "(.*) - Firefox": "🦊 $1",
-      "(.*) - foot": " $1",
-      "(.*) - kitty": " $1"
-    }
-  },
-
   "clock": {
     "format": "{:%H:%M}",
     "format-alt": "{:%Y-%m-%d}",
@@ -45,15 +36,12 @@
       "mode-mon-col": 3,
       "weeks-ordered": false,
       "format": {
-        "months": "<span color='#ffead3'><b>{}</b></span>",
-        "days": "<span color='#ecc6d9'><b>{}</b></span>",
-        "weeks": "<span color='#99ffdd'><b>W{}</b></span>",
-        "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
-        "today": "<span color='#ff6699'><b><u>{}</u></b></span>"
+        "months": "<b>{}</b>",
+        "days": "{}",
+        "weeks": "<b>W{}</b>",
+        "weekdays": "<b>{}</b>",
+        "today": "<b><u>{}</u></b>"
       }
-    },
-    "actions": {
-      "on-click-right": "mode"
     }
   },
 

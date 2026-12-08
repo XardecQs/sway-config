@@ -9,83 +9,55 @@
 }
 
 window#waybar {
-  background: rgba(26, 27, 38, 0.9); /* fondo oscuro semi-transparente */
-  color: #c0caf5;
-  transition-property: background-color;
-  transition-duration: 0.5s;
-  border-bottom: 2px solid #414868; /* línea sutil */
+  background: #1b1b1b;
+  color: #c9c9c9;
 }
 
 window#waybar.hidden {
   opacity: 0.2;
 }
 
-/* Estilos por módulo */
 #workspaces button {
-  padding: 0 5px;
+  padding: 0 6px;
   background: transparent;
-  color: #565f89;
+  color: #6a6a6a;
   border-bottom: 2px solid transparent;
 }
 
 #workspaces button.focused {
-  color: #c0caf5;
-  border-bottom: 2px solid #7aa2f7;
+  color: #e6e6e6;
+  border-bottom: 2px solid #e6e6e6;
 }
 
 #workspaces button.urgent {
-  background-color: #f7768e;
-  color: #24283b;
-}
-
-#mode {
-  background: #bb9af7;
-  color: #24283b;
-  padding: 0 10px;
+  background-color: #3a3a3a;
+  color: #ffffff;
 }
 
 #clock,
 #battery,
-#cpu,
-#memory,
 #network,
 #pulseaudio,
-#tray,
-#mode,
-#window {
-  padding: 0 8px;
+#tray {
+  padding: 0 10px;
   margin: 0 2px;
-}
-
-#window {
-  font-weight: bold;
+  color: #c9c9c9;
 }
 
 #network.disconnected,
 #network.disabled {
-  color: #f7768e;
+  color: #9a9a9a;
 }
 
 #pulseaudio.muted {
-  color: #9aa5ce;
+  color: #777777;
 }
 
 #battery.warning:not(.charging) {
-  color: #e0af68;
+  color: #d0d0d0;
 }
 
 #battery.critical:not(.charging) {
-  color: #f7768e;
-  animation-name: blink;
-  animation-duration: 0.5s;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
-}
-
-@keyframes blink {
-  to {
-    background-color: #f7768e;
-    color: #24283b;
-  }
+  color: #ffffff;
+  background-color: #3a3a3a;
 }
