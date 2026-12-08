@@ -193,12 +193,78 @@ def kd_trusted_read() -> configparser.ConfigParser:
     return parser
 
 
-def ini_escape_certificate(pem: str) -> str:
-    return normalize_pem(pem).replace("\\", "\\\\").replace("\n", "\\n")
+def ini_escape_value(value: str) -> str:
+    escaped: list[str] = []
+    for char in value:
+        if char == "\\":
+            escaped.append("\\\\")
+        elif char == "\n":
+            escaped.append("\\n")
+        elif char == "\r":
+            escaped.append("\\r")
+        elif char == "\t":
+            escaped.append("\\t")
+        elif char == "\a":
+            escaped.append("\\a")
+        elif char == "\b":
+            escaped.append("\\b")
+        elif char == "\f":
+            escaped.append("\\f")
+        elif char == "\v":
+            escaped.append("\\v")
+        elif char == '"':
+            escaped.append('\\"')
+        else:
+            escaped.append(char)
+
+    result = "".join(escaped)
+    needs_quotes = (
+        any(char in value for char in ";,=")
+        or result.startswith((" ", "\t"))
+        or result.endswith((" ", "\t"))
+    )
+    return f'"{result}"' if needs_quotes else result
 
 
-def ini_unescape_certificate(value: str) -> str:
-    return value.replace("\\n", "\n").replace("\\\\", "\\")
+def ini_unescape_value(value: str) -> str:
+    if len(value) >= 2 and value.startswith('"') and value.endswith('"'):
+        value = value[1:-1]
+
+    escapes = {
+        "a": "\a",
+        "b": "\b",
+        "f": "\f",
+        "n": "\n",
+        "r": "\r",
+        "t": "\t",
+        "v": "\v",
+        '"': '"',
+        "?": "?",
+        "'": "'",
+        "\\": "\\",
+    }
+
+    result: list[str] = []
+    index = 0
+    while index < len(value):
+        char = value[index]
+        if char == "\\" and index + 1 < len(value):
+            code = value[index + 1]
+            if code in escapes:
+                result.append(escapes[code])
+                index += 2
+                continue
+            if code == "x" and index + 3 < len(value):
+                try:
+                    result.append(chr(int(value[index + 2 : index + 4], 16)))
+                    index += 4
+                    continue
+                except ValueError:
+                    pass
+        result.append(char)
+        index += 1
+
+    return "".join(result)
 
 
 def kd_trusted_entries() -> dict[str, dict[str, str]]:
@@ -206,9 +272,9 @@ def kd_trusted_entries() -> dict[str, dict[str, str]]:
     entries: dict[str, dict[str, str]] = {}
     for section in parser.sections():
         entries[section] = {
-            "name": parser.get(section, "name", fallback="").strip(),
-            "type": parser.get(section, "type", fallback="").strip(),
-            "certificate": ini_unescape_certificate(
+            "name": ini_unescape_value(parser.get(section, "name", fallback="")).strip(),
+            "type": ini_unescape_value(parser.get(section, "type", fallback="")).strip(),
+            "certificate": ini_unescape_value(
                 parser.get(section, "certificate", fallback="")
             ),
         }
@@ -225,10 +291,10 @@ def kd_trusted_append(
 ) -> bool:
     section = (
         f"[{device_id}]\n"
-        f"name={name}\n"
-        f"type={device_type}\n"
+        f"name={ini_escape_value(name)}\n"
+        f"type={ini_escape_value(device_type)}\n"
         f"protocolVersion={PROTOCOL_VERSION}\n"
-        f"certificate={ini_escape_certificate(certificate)}\n"
+        f"certificate={ini_escape_value(normalize_pem(certificate))}\n"
     )
 
     if dry_run:
