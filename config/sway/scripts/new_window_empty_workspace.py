@@ -41,20 +41,38 @@ def children(node: dict) -> list[dict]:
     return list(node.get("nodes", [])) + list(node.get("floating_nodes", []))
 
 
-def find_container(
-    node: dict, container_id: int, workspace: dict | None = None
-) -> tuple[dict | None, dict | None]:
-    if node.get("type") == "workspace":
-        workspace = node
+def find_path(
+    node: dict, container_id: int, path: list[dict] | None = None
+) -> list[dict] | None:
+    if path is None:
+        path = []
+    path = path + [node]
+
     if node.get("id") == container_id:
-        return node, workspace
+        return path
 
     for child in children(node):
-        found, found_workspace = find_container(child, container_id, workspace)
+        found = find_path(child, container_id, path)
         if found is not None:
-            return found, found_workspace
+            return found
 
-    return None, None
+    return None
+
+
+def find_workspace(path: list[dict]) -> dict | None:
+    for node in reversed(path):
+        if node.get("type") == "workspace":
+            return node
+    return None
+
+
+def path_is_floating(path: list[dict]) -> bool:
+    for node in path:
+        if node.get("type") == "floating_con":
+            return True
+        if node.get("floating") in ("auto_on", "user_on"):
+            return True
+    return False
 
 
 def leaf_windows(node: dict) -> list[dict]:
@@ -120,23 +138,43 @@ def handle_new_window(container: dict, verbose: bool) -> None:
     if container.get("scratchpad_state") not in (None, "none"):
         return
 
+    # Da un margen para que Sway/apps marquen diálogos o ventanas flotantes.
+    time.sleep(0.2)
+
     tree = None
-    found: dict | None = None
-    workspace: dict | None = None
+    path: list[dict] | None = None
 
     for _ in range(5):
         tree = get_tree()
         if tree is None:
             return
-        found, workspace = find_container(tree, container_id)
-        if found is not None and workspace is not None:
+        path = find_path(tree, container_id)
+        if path is not None:
             break
         time.sleep(0.05)
 
-    if tree is None or found is None or workspace is None:
+    if tree is None or path is None:
+        return
+
+    found = path[-1]
+    workspace = find_workspace(path)
+    if workspace is None:
         return
 
     if workspace.get("name") == "__i3_scratch":
+        return
+    if path_is_floating(path):
+        return
+    if found.get("scratchpad_state") not in (None, "none"):
+        return
+
+    properties = found.get("window_properties") or {}
+    if properties.get("transient_for") not in (None, 0, "0", ""):
+        return
+    window_type = properties.get("window_type")
+    if isinstance(window_type, str) and any(
+        marker in window_type.lower() for marker in ("dialog", "utility", "popup")
+    ):
         return
 
     leaves = leaf_windows(workspace)
