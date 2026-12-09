@@ -17,8 +17,14 @@ input "type:keyboard"
 }
 
 seat seat0 xcursor_theme macos-tahoe-cursor 24
-default_border pixel 2
+default_border pixel 1
 default_floating_border pixel 0
+
+client.focused          #be354b #101115 #e8e4de #be354b #be354b
+client.focused_inactive #35353f #101115 #e8e4de #35353f #35353f
+client.unfocused        #35353f #101115 #a8a8a8 #35353f #35353f
+client.urgent           #ef8190 #ef8190 #101115 #ef8190 #ef8190
+client.placeholder      #35353f #101115 #e8e4de #35353f #35353f
 
 #bar
 #{
