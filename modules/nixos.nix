@@ -9,6 +9,7 @@
       foot
       grim
       playerctl
+      slurp
     ];
   };
 
