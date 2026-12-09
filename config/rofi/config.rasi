@@ -6,37 +6,3 @@ configuration {
   terminal: "foot";
   case-sensitive: false;
 }
-
-* {
-  bg: #1a1a1d;
-  bg-alt: #241f31;
-  fg: #fffaf3;
-  accent: #008df8;
-
-  background-color: @bg;
-  text-color: @fg;
-}
-
-window {
-  width: 40%;
-  border: 2px;
-  border-color: @accent;
-  border-radius: 8px;
-  padding: 12px;
-}
-
-inputbar {
-  background-color: @bg-alt;
-  padding: 8px;
-  border-radius: 6px;
-}
-
-element {
-  padding: 6px 8px;
-  border-radius: 6px;
-}
-
-element selected {
-  background-color: @accent;
-  text-color: @bg;
-}
