@@ -3,34 +3,36 @@
   "layer": "top",
   "position": "top",
   "height": 30,
-  "spacing": 10,
+  "margin-top": 6,
+  "margin-left": 8,
+  "margin-right": 8,
+  "spacing": 6,
   "reload_style_on_change": true,
   // Módulos en orden de izquierda a derecha
-  "modules-left": ["sway/workspaces"],
+  "modules-left": ["custom/brand", "sway/workspaces", "mpris"],
   "modules-center": ["clock"],
-  "modules-right": ["tray", "network", "pulseaudio", "battery"],
+  "modules-right": ["cpu", "memory", "network", "pulseaudio", "battery", "custom/power", "tray"],
 
   // --- Configuración individual de módulos ---
+  "custom/brand": {
+    "format": "\uf313  NIX",
+    "tooltip": false
+  },
+
   "sway/workspaces": {
     "disable-scroll": false,
     "all-outputs": true,
-    "format": "{name}: {icon}",
-    "format-icons": {
-      "1": "",
-      "2": "",
-      "3": "",
-      "4": "",
-      "5": "",
-      "urgent": "",
-      "focused": "",
-      "default": ""
+    "format": "{name}",
+    "persistent-workspaces": {
+      "1": [],
+      "2": []
     }
   },
 
   "clock": {
     "format": "{:%I:%M %p}",
     "format-alt": "{:%Y-%m-%d}",
-    "tooltip-format": "{:%Y-%m-%d | %I:%M %p}",
+    "tooltip-format": "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>",
     "calendar": {
       "mode": "month",
       "mode-mon-col": 3,
@@ -45,28 +47,38 @@
     }
   },
 
+  "cpu": {
+    "format": "CPU {usage}%",
+    "interval": 5
+  },
+
+  "memory": {
+    "format": "RAM {percentage}%",
+    "interval": 5
+  },
+
   "network": {
-    "format-wifi": "{essid} ({signalStrength}%) ",
-    "format-ethernet": "{ipaddr}/{cidr} ",
-    "format-disconnected": "Desconectado ⚠",
-    "tooltip-format": "{ifname} via {gwaddr} ",
-    "tooltip-format-wifi": "{essid} ({signalStrength}%) ",
-    "tooltip-format-ethernet": "{ifname} ",
+    "format-wifi": "\udb81\udda9",
+    "format-ethernet": "\udb80\ude00",
+    "format-disconnected": "\udb81\uddaa",
+    "tooltip-format": "{ifname} via {gwaddr} \uf796",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%) \uf1eb",
+    "tooltip-format-ethernet": "{ifname} \uf0c1",
     "tooltip-format-disconnected": "No conectado",
     "max-length": 50
   },
 
   "pulseaudio": {
     "format": "{volume}% {icon}",
-    "format-muted": "",
+    "format-muted": "\uf6a9",
     "format-icons": {
-      "headphones": "",
-      "handsfree": "",
-      "headset": "",
-      "phone": "",
-      "portable": "",
-      "car": "",
-      "default": ["", "", ""]
+      "headphones": "\uf025",
+      "handsfree": "\uf590",
+      "headset": "\uf590",
+      "phone": "\uf095",
+      "portable": "\uf095",
+      "car": "\uf1b9",
+      "default": ["\uf026", "\uf027", "\uf028"]
     },
     "scroll-step": 5,
     "on-click": "pavucontrol"
@@ -78,14 +90,37 @@
       "critical": 15
     },
     "format": "{capacity}% {icon}",
-    "format-charging": "{capacity}% ",
-    "format-plugged": "{capacity}% ",
+    "format-charging": "{capacity}% \uf1e6",
+    "format-plugged": "{capacity}% \uf1e6",
     "format-alt": "{time}",
-    "format-icons": ["", "", "", "", ""]
+    "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"]
+  },
+
+  "mpris": {
+    "format": "{status_icon} {dynamic}",
+    "format-paused": "{status_icon} {dynamic}",
+    "status-icons": {
+      "playing": "▶",
+      "paused": "⏸",
+      "stopped": "■"
+    },
+    "dynamic-order": ["title", "artist"],
+    "title-len": 24,
+    "artist-len": 16,
+    "dynamic-len": 40,
+    "max-length": 42
+  },
+
+  "custom/power": {
+    "format": "\u23fb",
+    "tooltip": true,
+    "tooltip-format": "Salir de Sway",
+    "on-click": "swaynag -t warning -m '¿Quieres salir de sway?' -B 'Sí' 'swaymsg exit'",
+    "interval": 86400
   },
 
   "tray": {
-    "icon-size": 18,
-    "spacing": 8
+    "icon-size": 16,
+    "spacing": 10
   }
 }
