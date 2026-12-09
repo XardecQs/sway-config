@@ -1,99 +1,33 @@
-# Default config for sway
-#
-# Copy this to ~/.config/sway/config and edit it to your liking.
-#
-# Read `man 5 sway` for a complete reference.
+#                      __ _       
+#                     / _(_)      
+#      ___ ___  _ __ | |_ _  __ _ 
+#     / __/ _ \| '_ \|  _| |/ _` |
+#    | (_| (_) | | | | | | | (_| |
+#     \___\___/|_| |_|_| |_|\__, |
+#                            __/ |
+#                           |___/ 
 
-### Variables
-#
-# Logo key. Use Mod1 for Alt.
-set $mod Mod4
-# Home row direction keys, like vim
-set $left h
-set $down j
-set $up k
-set $right l
-# Your preferred terminal emulator
-set $term foot
-# Your preferred application launcher
-set $menu wmenu-run
-
-### Output configuration
+include config.d/*.conf
 
 output * subpixel none
-#
-# Default wallpaper
-#output * bg ~/.config/sway/backgrounds/Sway_Wallpaper_Blue_1920x1080.png fill
-#
-# Example configuration:
-#
-#   output HDMI-A-1 resolution 1920x1080 position 1920,0
-#
-# You can get the names of your outputs by running: swaymsg -t get_outputs
 
-### Idle configuration
-#
-# Example configuration:
-#
-# exec swayidle -w \
-#          timeout 300 'swaylock -f -c 000000' \
-#          timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-#          before-sleep 'swaylock -f -c 000000'
-#
-# This will lock your screen after 300 seconds of inactivity, then turn off
-# your displays after another 300 seconds, and turn your screens back on when
-# resumed. It will also lock your screen before your computer goes to sleep.
-
-### Input configuration
-#
-# Example configuration:
-#
-#   input type:touchpad {
-#       dwt enabled
-#       tap enabled
-#       natural_scroll enabled
-#       middle_emulation enabled
-#   }
-#
-#   input type:keyboard {
-#       xkb_layout "eu"
-#   }
-#
-# You can also configure each device individually.
-# Read `man 5 sway-input` for more information about this section.
-
-input "type:keyboard" {
+input "type:keyboard"
+{
     xkb_layout "latam"
 }
 
-# Cursor de macOS Tahoe (igual que en GNOME).
 seat seat0 xcursor_theme macos-tahoe-cursor 24
-
-### Window decoration
-#
-# Sin barra de título; solo borde fino.
 default_border pixel 2
 default_floating_border pixel 0
 
-### Key bindings
+#bar
+#{
+#    position top
+#    status_command while date +'%Y-%m-%d %X'; do sleep 1; done
 #
-# La configuración adicional vive en config.d/*.conf.
-include config.d/*.conf
-
-#
-# Status Bar:
-#
-# Read `man 5 sway-bar` for more information about this section.
-bar {
-    position top
-
-    # When the status_command prints a new line to stdout, swaybar updates.
-    # The default just shows the current date and time.
-    status_command while date +'%Y-%m-%d %X'; do sleep 1; done
-
-    colors {
-        statusline #ffffff
-        background #323232
-        inactive_workspace #32323200 #32323200 #5c5c5c
-    }
-}
+#    colors {
+#        statusline #ffffff
+#        background #323232
+#        inactive_workspace #32323200 #32323200 #5c5c5c
+#    }
+#}
