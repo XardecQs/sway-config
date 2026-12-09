@@ -11,4 +11,7 @@
       playerctl
     ];
   };
+
+  # Fuente de Waybar (Cascadia Code parcheada con Nerd Fonts).
+  fonts.packages = [ pkgs.nerd-fonts.caskaydia-cove ];
 }
