@@ -32,6 +32,7 @@ al instante, sin rebuild de Nix.
 
 | Ruta | Descripción |
 |------|-------------|
+| `justfile` | Tareas de formato, lint, validación y recarga. |
 | `flake.nix` | Flake autocontenido (input `nixpkgs`, checks y formatter). |
 | `modules/home-manager.nix` | Opción `programs.sway-nix`. |
 | `modules/sway.nix` | Paquete, foot y enlace de la configuración. |

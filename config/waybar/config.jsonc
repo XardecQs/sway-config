@@ -3,15 +3,15 @@
   "layer": "top",
   "position": "top",
   "height": 30,
-  "margin-top": 6,
-  "margin-left": 8,
-  "margin-right": 8,
+  //"margin-top": 6,
+  //"margin-left": 8,
+  //"margin-right": 8,
   "spacing": 6,
   "reload_style_on_change": true,
   // Módulos en orden de izquierda a derecha
   "modules-left": ["custom/brand", "sway/workspaces", "mpris"],
   "modules-center": ["clock"],
-  "modules-right": ["cpu", "memory", "network", "pulseaudio", "battery", "custom/power", "tray"],
+  "modules-right": ["cpu", "memory", "network", "backlight", "pulseaudio", "battery", "custom/power", "tray"],
 
   // --- Configuración individual de módulos ---
   "custom/brand": {
@@ -66,6 +66,14 @@
     "tooltip-format-ethernet": "{ifname} \uf0c1",
     "tooltip-format-disconnected": "No conectado",
     "max-length": 50
+  },
+
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "\uf185 {percent}%",
+    "on-scroll-up": "~/.config/sway/scripts/brightness.sh up",
+    "on-scroll-down": "~/.config/sway/scripts/brightness.sh down",
+    "tooltip": false
   },
 
   "pulseaudio": {

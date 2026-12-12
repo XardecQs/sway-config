@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Mueve ventanas tiling nuevas a un workspace vacío y lo enfoca."""
+"""Gestiona workspaces sin huecos.
+
+Mueve ventanas tiling nuevas al menor workspace libre y compacta la numeración
+cuando un workspace queda vacío, renombrando los superiores para tapar huecos.
+"""
 
 from __future__ import annotations
 
@@ -97,33 +101,65 @@ def workspace_nodes(node: dict) -> list[dict]:
 
 def choose_target_workspace(tree: dict, current_workspace: dict) -> int | None:
     current_output = current_workspace.get("output")
-    current_num = current_workspace.get("num")
 
-    empty: list[int] = []
-    numbers: list[int] = []
-
+    used: set[int] = set()
     for workspace in workspace_nodes(tree):
         if workspace.get("name") == "__i3_scratch":
             continue
-        num = workspace.get("num")
-        if isinstance(num, int):
-            numbers.append(num)
-
-        if num == current_num:
-            continue
         if current_output is not None and workspace.get("output") != current_output:
             continue
-        if leaf_windows(workspace):
+        num = workspace.get("num")
+        if isinstance(num, int) and num > 0 and leaf_windows(workspace):
+            used.add(num)
+
+    target = 1
+    while target in used:
+        target += 1
+    return target
+
+
+def handle_workspace_empty(workspace: dict, verbose: bool) -> None:
+    num = workspace.get("num")
+    output = workspace.get("output")
+    if not isinstance(num, int) or num <= 0:
+        return
+
+    tree = get_tree()
+    if tree is None:
+        return
+
+    sources: list[tuple[int, str]] = []
+    for ws in workspace_nodes(tree):
+        if ws.get("name") == "__i3_scratch":
             continue
-        if isinstance(num, int):
-            empty.append(num)
+        if output is not None and ws.get("output") != output:
+            continue
+        n = ws.get("num")
+        if not isinstance(n, int) or n <= num:
+            continue
+        if not leaf_windows(ws):
+            continue
+        sources.append((n, ws.get("name")))
 
-    if empty:
-        return min(empty)
-
-    if numbers:
-        return max(numbers) + 1
-    return 1
+    sources.sort()
+    target = num
+    for n, name in sources:
+        if target < n:
+            result = None
+            # Reintenta por si el hueco aún se está destruyendo.
+            for _ in range(5):
+                result = swaymsg("rename", "workspace", str(name), "to", str(target))
+                if result.returncode == 0:
+                    break
+                time.sleep(0.02)
+            if result is None or result.returncode != 0:
+                if verbose:
+                    stderr = "" if result is None else result.stderr.strip()
+                    print(f"error al renombrar {name} -> {target}: {stderr}", file=sys.stderr)
+                return
+            if verbose:
+                print(f"workspace {n} -> {target}", file=sys.stderr)
+        target += 1
 
 
 def handle_new_window(container: dict, verbose: bool) -> None:
@@ -213,7 +249,7 @@ def handle_new_window(container: dict, verbose: bool) -> None:
 
 def subscribe(verbose: bool) -> int:
     process = subprocess.Popen(
-        [SWAYMSG, "-m", "-r", "-t", "subscribe", '["window"]'],
+        [SWAYMSG, "-m", "-r", "-t", "subscribe", '["window","workspace"]'],
         stdout=subprocess.PIPE,
         stderr=subprocess.DEVNULL,
         text=True,
@@ -238,15 +274,17 @@ def subscribe(verbose: bool) -> int:
                     break
                 buffer = buffer[index:]
 
-                if event.get("change") != "new":
-                    continue
+                change = event.get("change")
                 container = event.get("container")
-                if isinstance(container, dict):
-                    try:
+                current = event.get("current")
+                try:
+                    if change == "new" and isinstance(container, dict):
                         handle_new_window(container, verbose)
-                    except Exception as error:  # noqa: BLE001
-                        if verbose:
-                            print(f"error manejando ventana: {error}", file=sys.stderr)
+                    elif change == "empty" and isinstance(current, dict):
+                        handle_workspace_empty(current, verbose)
+                except Exception as error:  # noqa: BLE001
+                    if verbose:
+                        print(f"error manejando evento: {error}", file=sys.stderr)
     finally:
         process.terminate()
         try:
