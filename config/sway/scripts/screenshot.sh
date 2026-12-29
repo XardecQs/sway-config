@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DIR="${SCREENSHOT_DIR:-$HOME/Pictures/Screenshots}"
+DIR="${SCREENSHOT_DIR:-$HOME/Media/Imágenes/Capturas de pantalla}"
 mkdir -p "$DIR"
 
 stamp="$(date +%Y-%m-%d_%H-%M-%S)"
