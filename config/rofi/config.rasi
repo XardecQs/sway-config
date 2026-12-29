@@ -8,7 +8,7 @@ configuration {
     location: 0;
     disable-history: false;
     hide-scrollbar: true;
-    display-drun: "  Apps ";
+    display-drun: "  Apps ";
 }
 
 @theme "/dev/null"
@@ -58,6 +58,7 @@ prompt {
     text-color: @accent-col;
     border-radius: 8px;
     padding: 0 10px 0 0;
+    font: "SF Pro Display Bold 11";
 }
 
 entry {
@@ -65,8 +66,9 @@ entry {
     text-color: @fg-col;
     border-radius: 8px;
     padding: 0 0 0 10px;
-    placeholder: "Search...";
+    placeholder: "Lanzar...";
     placeholder-color: #585B70;
+    font: "SF Pro Display Bold 11";
 }
 
 listview {
