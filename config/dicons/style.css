@@ -1,0 +1,58 @@
+window.dicons,
+window.dicons scrolledwindow,
+window.dicons gridview {
+  background: transparent;
+}
+
+window.dicons gridview {
+  padding: 0;
+  border-spacing: 0;
+}
+
+window.dicons gridview > child {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  outline: none;
+}
+
+window.dicons .desktop-cell {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+window.dicons .desktop-tile {
+  padding: 3px 5px;
+  margin-top: 1px;
+  border-radius: 6px;
+  color: #e8e4de;
+}
+
+window.dicons gridview.compact .desktop-tile {
+  padding: 1px 4px;
+}
+
+window.dicons gridview > child:selected .desktop-tile {
+  background-color: rgba(190, 53, 75, 0.65);
+  color: #ffffff;
+}
+
+window.dicons gridview > child:focus-visible .desktop-tile {
+  outline: 2px solid #d75b6e;
+}
+
+window.dicons .desktop-tile.cut > overlay,
+window.dicons .desktop-tile.cut > label {
+  opacity: 0.5;
+}
+
+window.dicons gridview > child .desktop-tile.drop-target {
+  box-shadow: inset 0 0 0 2px #be354b;
+}
+
+window.dicons gridview > child:selected .desktop-tile.drop-target {
+  box-shadow: inset 0 0 0 2px #ffffff;
+}

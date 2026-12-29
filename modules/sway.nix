@@ -19,6 +19,40 @@ let
   swayosd = pkgs.swayosd.overrideAttrs (old: {
     patches = (old.patches or [ ]) ++ [ ../patches/swayosd-custom-message-center.patch ];
   });
+
+  dicons = pkgs.stdenv.mkDerivation {
+    pname = "dicons";
+    version = "unstable-2026-11-24";
+
+    src = pkgs.fetchFromGitHub {
+      owner = "maydayv7";
+      repo = "dicons";
+      rev = "7d1c222355722cbefb207d93c94584af4d8bc2be";
+      hash = "sha256-sBn340H9ze6Z8jeVrWFCbjZiqD6USTdziQnMnOu0YuU=";
+    };
+
+    strictDeps = true;
+    doCheck = true;
+
+    nativeBuildInputs = with pkgs; [
+      cmake
+      ninja
+      pkg-config
+      wrapGAppsHook4
+    ];
+
+    buildInputs = with pkgs; [
+      glib
+      gtk4
+      gtk4-layer-shell
+    ];
+
+    preFixup = ''
+      gappsWrapperArgs+=(--suffix PATH : "${pkgs.xdg-terminal-exec}/bin")
+    '';
+
+    meta.mainProgram = "dicons";
+  };
 in
 {
   config = lib.mkIf cfg.enable {
@@ -34,6 +68,7 @@ in
         pkgs.rofi
         pkgs.sway
         swayosd
+        dicons
         pkgs.waybar
         pkgs.wl-clipboard
         pkgs.zenity
@@ -54,6 +89,9 @@ in
 
         ".config/waybar".source = config.lib.file.mkOutOfStoreSymlink "${cfg.localPath}/config/waybar";
 
+        ".config/dicons/style.css".source =
+          config.lib.file.mkOutOfStoreSymlink "${cfg.localPath}/config/dicons/style.css";
+
         ".local/share/sounds/modern-minimal-ui-sounds".source =
           config.lib.file.mkOutOfStoreSymlink "${cfg.localPath}/assets/sounds/modern-minimal-ui-sounds";
       };
@@ -63,9 +101,22 @@ in
       '';
     };
 
-    dconf.settings."org/gnome/desktop/sound" = {
-      event-sounds = true;
-      theme-name = "modern-minimal-ui-sounds";
+    dconf.settings = {
+      "org/gnome/desktop/sound" = {
+        event-sounds = true;
+        theme-name = "modern-minimal-ui-sounds";
+      };
+
+      "dev/maydayv7/dicons" = {
+        directory = "";
+        folders-first = true;
+        grid-density = "normal";
+        icon-size = 48;
+        show-thumbnails = true;
+        show-trash = true;
+        sort-direction = "ascending";
+        sort-field = "name";
+      };
     };
 
     systemd.user = {
@@ -87,6 +138,21 @@ in
           Service = {
             Type = "oneshot";
             ExecStart = "${cfg.localPath}/config/sway/scripts/swayosd_watchdog.sh";
+          };
+        };
+
+        dicons = {
+          Unit = {
+            Description = "Wayland Desktop Icons";
+            StartLimitIntervalSec = 0;
+            ConditionEnvironment = "WAYLAND_DISPLAY";
+          };
+          Service = {
+            Type = "exec";
+            ExecStart = "${dicons}/bin/dicons";
+            KillMode = "process";
+            Restart = "on-failure";
+            RestartSec = 2;
           };
         };
       };
