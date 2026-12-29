@@ -64,6 +64,7 @@ seguir siendo útil por sí solo (`nix flake check`).
 ```text
 .
 ├── flake.nix                  # outputs: HM, NixOS, checks, formatter, devShell
+├── justfile                   # tareas de validación, recarga y lock
 ├── modules/
 │   ├── home-manager.nix       # opciones programs.sway-nix
 │   ├── sway.nix               # paquetes, enlaces, activación HM
@@ -72,10 +73,20 @@ seguir siendo útil por sí solo (`nix flake check`).
 │   ├── sway/
 │   │   ├── config             # config base + include config.d/*.conf
 │   │   ├── config.d/          # secciones: keybindings, waybar, awww, etc.
-│   │   └── scripts/           # daemons y utilidades
+│   │   ├── salon/             # datos editables del modo salón
+│   │   └── scripts/
+│   │       ├── actions/       # acciones puntuales (captura, brillo, etc.)
+│   │       ├── daemons/       # daemons y watchers de la sesión
+│   │       └── helpers/       # utilidades compartidas
 │   ├── foot/foot.ini
-│   ├── rofi/config.rasi
-│   └── waybar/{config.jsonc,style.css}
+│   ├── rofi/{config.rasi,theme.rasi}
+│   ├── waybar/{config.jsonc,style.css}
+│   ├── swayosd/{config.toml,style.css}
+│   └── dicons/style.css
+├── assets/sounds/             # sonidos de interfaz
+├── patches/                   # parches downstream
+├── tools/                     # diagnóstico de desarrollo
+├── docs/PENDIENTES.md
 ├── AGENTS.md
 └── README.md
 ```
@@ -123,6 +134,12 @@ seguir siendo útil por sí solo (`nix flake check`).
 - Shell con `set -euo pipefail`.
 - Comentarios y mensajes en español; términos técnicos en inglés si aplica.
 - Scripts ejecutables (`chmod +x`).
+- Organización bajo `config/sway/scripts/`:
+  - `actions/`: ejecuciones puntuales desde atajos o Waybar.
+  - `daemons/`: procesos persistentes o watchers.
+  - `helpers/`: scripts compartidos (`osd-client.sh`, `ui-sound.sh`, watchdog).
+- Al mover scripts, actualizar `config/sway/config.d/`, `config/waybar/`,
+  rutas relativas entre scripts y `modules/sway.nix` si corresponde.
 - Daemons idempotentes y con lock (`flock`) para evitar duplicados.
 - Los daemons que reaccionan a ventanas deben ignorar flotantes, diálogos,
   scratchpad y fullscreen.
@@ -148,7 +165,7 @@ seguir siendo útil por sí solo (`nix flake check`).
   - `style: ...`
 - Un commit por cambio lógico.
 - No commitear secretos, claves privadas ni `~/.config/{gsconnect,kdeconnect}`.
-- `__pycache__/` y `*.pyc` están ignorados.
+- `__pycache__/`, `*.pyc` y `*.bk` están ignorados.
 
 ### Actualizar el lock en `nixos-config`
 
@@ -165,8 +182,9 @@ Antes de commitear:
 
 ```sh
 nix flake check
-python3 -m py_compile config/sway/scripts/*.py
-bash -n config/sway/scripts/*.sh
+find config/sway/scripts -name '*.py' -type f -print0 | xargs -0 python3 -m py_compile
+find config/sway/scripts -name '*.sh' -type f -print0 | xargs -0 bash -n
+sh -n tools/detectar-apps.sh
 sway --validate --config config/sway/config
 ```
 
@@ -199,6 +217,8 @@ Pruebas manuales cuando aplique:
   las claves. GSConnect carga dispositivos al iniciar GNOME, así que la
   sincronización se hace en activación y al iniciar Sway.
 - **Maximize**: Sway no implementa maximize; se usa fullscreen (`Mod+F`).
+- **Modo salón**: los datos editables viven en `config/sway/salon/` y los lee
+  `config/sway/scripts/daemons/salon_mode.py`.
 
 ## No hacer
 
