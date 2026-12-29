@@ -22,8 +22,13 @@ lint:
 
 # Comprueba scripts Python y shell
 check-scripts:
-    python3 -m py_compile config/sway/scripts/*.py
-    bash -n config/sway/scripts/*.sh
+    #!/usr/bin/env bash
+    set -euo pipefail
+    mapfile -t py < <(find config/sway/scripts -name '*.py' -type f | sort)
+    mapfile -t sh < <(find config/sway/scripts -name '*.sh' -type f | sort)
+    python3 -m py_compile "${py[@]}"
+    bash -n "${sh[@]}"
+    sh -n tools/detectar-apps.sh
 
 # Valida la configuración de Sway
 check-sway:
@@ -47,17 +52,16 @@ waybar-restart:
     pkill -f .waybar-wrapped || true
     swaymsg exec waybar
 
-# Commitea todos los cambios con fecha y hora (solo si hay cambios)
-commit:
+# Commitea los cambios ya preparados con el mensaje indicado
+commit message:
     #!/usr/bin/env bash
     set -euo pipefail
     cd "{{flake}}"
-    if [[ -z "$(git status --porcelain)" ]]; then
-        echo "Sin cambios; no se commitea"
-        exit 0
+    if git diff --cached --quiet; then
+        echo "No hay cambios preparados; usa git add antes de commit" >&2
+        exit 1
     fi
-    git add -A
-    git commit -m "chore(sway): actualizar configuración $(date +'%Y-%m-%d %H:%M')"
+    git commit -m "{{message}}"
 
 # Re-fija el input sway en nixos-config
 update-flake:
@@ -73,5 +77,5 @@ update-flake:
     fi
     nix flake update sway --flake "{{config}}"
 
-# Commit + re-fijar el flake (luego tú: `rebuild`)
-bump: commit update-flake
+# Commit de lo preparado + re-fijar el flake (luego tú: `rebuild`)
+bump message: (commit message) update-flake
