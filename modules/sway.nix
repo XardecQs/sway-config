@@ -94,11 +94,20 @@ in
 
         ".local/share/sounds/modern-minimal-ui-sounds".source =
           config.lib.file.mkOutOfStoreSymlink "${cfg.localPath}/assets/sounds/modern-minimal-ui-sounds";
+
+        ".local/share/icons/hicolor/index.theme".source =
+          "${pkgs.hicolor-icon-theme}/share/icons/hicolor/index.theme";
       };
 
       activation.kdeconnectSync = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         ${pkgs.python3}/bin/python3 "${cfg.localPath}/config/sway/scripts/kdeconnect_sync.py" --quiet || true
       '';
+    };
+
+    gtk.gtk4.extraConfig = {
+      "gtk-theme-name" = "adw-gtk3-dark";
+      "gtk-application-prefer-dark-theme" = 1;
+      "gtk-icon-theme-name" = "definitivo";
     };
 
     dconf.settings = {
