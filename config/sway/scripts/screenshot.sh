@@ -24,3 +24,5 @@ case "${1:-full}" in
     exit 2
     ;;
 esac
+
+swayosd-client --custom-message 'Captura guardada' --custom-icon camera-photo-symbolic || true
