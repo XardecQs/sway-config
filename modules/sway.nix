@@ -27,6 +27,7 @@ in
         pkgs.python3
         pkgs.rofi
         pkgs.sway
+        pkgs.swayosd
         pkgs.waybar
         pkgs.wl-clipboard
         pkgs.zenity
@@ -42,6 +43,8 @@ in
         ".config/foot".source = config.lib.file.mkOutOfStoreSymlink "${cfg.localPath}/config/foot";
 
         ".config/rofi".source = config.lib.file.mkOutOfStoreSymlink "${cfg.localPath}/config/rofi";
+
+        ".config/swayosd".source = config.lib.file.mkOutOfStoreSymlink "${cfg.localPath}/config/swayosd";
 
         ".config/waybar".source = config.lib.file.mkOutOfStoreSymlink "${cfg.localPath}/config/waybar";
       };
