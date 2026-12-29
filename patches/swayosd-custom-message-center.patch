@@ -1,0 +1,32 @@
+--- a/src/server/osd_window.rs
++++ b/src/server/osd_window.rs
+@@ -300,22 +300,17 @@
+ 		self.clear_osd();
+ 
+ 		let label = self.build_text_widget(Some(message), None);
+-		label.set_hexpand(true);
+ 
+ 		if let Some(icon_name) = icon_name {
+ 			let icon = self.build_icon_widget(icon_name);
+-			self.container.append(&icon);
+-			self.container.append(&label);
+-			let box_spacing = self.container.spacing();
+-			icon.connect_realize(move |icon| {
+-				label.set_margin_end(
+-					icon.allocation().width()
+-						+ icon.margin_start()
+-						+ icon.margin_end()
+-						+ box_spacing,
+-				);
+-			});
++			let content = gtk::Box::new(gtk::Orientation::Horizontal, self.container.spacing());
++			content.set_halign(gtk::Align::Center);
++			content.set_hexpand(true);
++			content.append(&icon);
++			content.append(&label);
++			self.container.append(&content);
+ 		} else {
++			label.set_hexpand(true);
+ 			self.container.append(&label);
+ 		}
+ 
