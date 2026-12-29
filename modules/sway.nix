@@ -13,6 +13,15 @@ let
     cargoBuildFeatures = (old.cargoBuildFeatures or [ ]) ++ [ "avif" ];
     buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.dav1d ];
   });
+
+  # swayosd 0.3.1 calcula el margen del texto con la anchura del icono en
+  # realize; en el primer OSD esa anchura aún es 0 y el texto queda descentrado.
+  swayosd = pkgs.swayosd.overrideAttrs (old: {
+    postPatch = (old.postPatch or "") + ''
+      substituteInPlace src/server/osd_window.rs \
+        --replace-fail 'icon.allocation().width()' 'ICON_SIZE'
+    '';
+  });
 in
 {
   config = lib.mkIf cfg.enable {
@@ -27,7 +36,7 @@ in
         pkgs.python3
         pkgs.rofi
         pkgs.sway
-        pkgs.swayosd
+        swayosd
         pkgs.waybar
         pkgs.wl-clipboard
         pkgs.zenity
