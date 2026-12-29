@@ -6,10 +6,10 @@ Vigila las salidas de Sway. Al conectar un TV (HDMI-A-*):
 - oculta Waybar,
 - redirige el audio al sink HDMI guardando el anterior,
 - lanza Heronite en modo consola a pantalla completa.
-Con una app de ~/.config/sway/high-res-apps.conf abierta sube el TV a 4K UHD
-(3840x2160@30, scale 2). Al entrar en modo salón lanza los comandos de
-~/.config/sway/salon-autostart.conf. Al desconectarlo restaura la pantalla
-interna, el audio y Waybar.
+Con una app de ~/.config/sway/salon/high-res-apps.conf abierta sube el TV a
+4K UHD (3840x2160@30, scale 2). Al entrar en modo salón lanza los comandos de
+~/.config/sway/salon/salon-autostart.conf. Al desconectarlo restaura la
+pantalla interna, el audio y Waybar.
 """
 
 from __future__ import annotations
@@ -32,8 +32,8 @@ STATE_DIR = STATE_HOME / "sway-salon"
 STATE_FILE = STATE_DIR / "state.json"
 LOCK_FILE = STATE_HOME / "sway-salon.lock"
 CONFIG_HOME = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
-HIGH_RES_APPS_FILE = CONFIG_HOME / "sway/high-res-apps.conf"
-SALON_AUTOSTART_FILE = CONFIG_HOME / "sway/salon-autostart.conf"
+HIGH_RES_APPS_FILE = CONFIG_HOME / "sway/salon/high-res-apps.conf"
+SALON_AUTOSTART_FILE = CONFIG_HOME / "sway/salon/salon-autostart.conf"
 
 _high_res_cache: tuple[tuple[int, int] | None, list[str]] = (None, [])
 _autostart_cache: tuple[tuple[int, int] | None, list[str]] = (None, [])
