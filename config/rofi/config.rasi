@@ -1,6 +1,6 @@
 configuration {
     modi: "drun,run,window";
-    font: "JetBrainsMono Nerd Font 11";
+    font: "SF Pro Display 11";
     show-icons: true;
     icon-theme: "definitivo";
     terminal: "foot";

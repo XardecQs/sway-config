@@ -13,6 +13,10 @@ window#osd label {
   color: #e8e4de;
 }
 
+window#osd label {
+  font-family: "SF Pro Display", sans-serif;
+}
+
 window#osd progressbar:disabled,
 window#osd image:disabled {
   opacity: 0.5;

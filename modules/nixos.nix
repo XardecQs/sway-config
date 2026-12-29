@@ -13,9 +13,6 @@
     ];
   };
 
-  # Fuente de Waybar (Cascadia Code parcheada con Nerd Fonts).
-  fonts.packages = [ pkgs.nerd-fonts.caskaydia-cove ];
-
   # Portal de screencast (compartir pantalla en OBS/videollamadas).
   xdg.portal.wlr = {
     enable = true;
