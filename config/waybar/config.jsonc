@@ -15,7 +15,7 @@
 
   // --- Configuración individual de módulos ---
   "custom/brand": {
-    "format": "\uf313  NIX",
+    "format": "\uf313\u2002\u2002NIX",
     "tooltip": false
   },
 
@@ -61,23 +61,23 @@
     "format-wifi": "\udb81\udda9",
     "format-ethernet": "\udb80\ude00",
     "format-disconnected": "\udb81\uddaa",
-    "tooltip-format": "{ifname} via {gwaddr} \uf796",
-    "tooltip-format-wifi": "{essid} ({signalStrength}%) \uf1eb",
-    "tooltip-format-ethernet": "{ifname} \uf0c1",
+    "tooltip-format": "{ifname} via {gwaddr}\u2002\uf796",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\u2002\uf1eb",
+    "tooltip-format-ethernet": "{ifname}\u2002\uf0c1",
     "tooltip-format-disconnected": "No conectado",
     "max-length": 50
   },
 
   "backlight": {
     "device": "intel_backlight",
-    "format": "\uf185 {percent}%",
+    "format": "\uf185\u2002{percent}%",
     "on-scroll-up": "~/.config/sway/scripts/brightness.sh up",
     "on-scroll-down": "~/.config/sway/scripts/brightness.sh down",
     "tooltip": false
   },
 
   "pulseaudio": {
-    "format": "{volume}% {icon}",
+    "format": "{volume}%\u2002{icon}",
     "format-muted": "\uf6a9",
     "format-icons": {
       "headphones": "\uf025",
@@ -88,7 +88,7 @@
       "car": "\uf1b9",
       "default": ["\uf026", "\uf027", "\uf028"]
     },
-    "scroll-step": 5,
+    "scroll-step": 6.25,
     "on-scroll-up": "~/.config/sway/scripts/osd-client.sh --output-volume raise",
     "on-scroll-down": "~/.config/sway/scripts/osd-client.sh --output-volume lower",
     "on-click": "pavucontrol"
@@ -99,16 +99,16 @@
       "warning": 30,
       "critical": 15
     },
-    "format": "{capacity}% {icon}",
-    "format-charging": "{capacity}% \uf1e6",
-    "format-plugged": "{capacity}% \uf1e6",
+    "format": "{capacity}%\u2002{icon}",
+    "format-charging": "{capacity}%\u2002\uf1e6",
+    "format-plugged": "{capacity}%\u2002\uf1e6",
     "format-alt": "{time}",
     "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"]
   },
 
   "mpris": {
-    "format": "{status_icon} {dynamic}",
-    "format-paused": "{status_icon} {dynamic}",
+    "format": "{status_icon}\u2002{dynamic}",
+    "format-paused": "{status_icon}\u2002{dynamic}",
     "status-icons": {
       "playing": "▶",
       "paused": "⏸",
