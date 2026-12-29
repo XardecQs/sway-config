@@ -27,7 +27,10 @@ LOCK_FILE = STATE_HOME / "sway-gamepad.lock"
 
 SWAYMSG = shutil.which("swaymsg") or "/run/current-system/sw/bin/swaymsg"
 WPCTL = shutil.which("wpctl") or "/run/current-system/sw/bin/wpctl"
-SWAYOSD_CLIENT = shutil.which("swayosd-client")
+OSD_CLIENT = Path(__file__).resolve().with_name("osd-client.sh")
+SWAYOSD_CLIENT = (
+    str(OSD_CLIENT) if OSD_CLIENT.exists() else shutil.which("swayosd-client")
+)
 INPUT_DIR = Path("/dev/input")
 SYSFS_INPUT = Path("/sys/class/input")
 

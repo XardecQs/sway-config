@@ -21,8 +21,11 @@ STATE_HOME = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local/state")
 LOCK_FILE = STATE_HOME / "sway-audio-osd.lock"
 
 WPCTL = shutil.which("wpctl") or "/run/current-system/sw/bin/wpctl"
+OSD_CLIENT = Path(__file__).resolve().with_name("osd-client.sh")
 SWAYOSD_CLIENT = (
-    shutil.which("swayosd-client") or "/run/current-system/sw/bin/swayosd-client"
+    str(OSD_CLIENT)
+    if OSD_CLIENT.exists()
+    else shutil.which("swayosd-client") or "/run/current-system/sw/bin/swayosd-client"
 )
 POLL_INTERVAL = 1.0
 

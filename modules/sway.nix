@@ -65,5 +65,40 @@ in
         ${pkgs.python3}/bin/python3 "${cfg.localPath}/config/sway/scripts/kdeconnect_sync.py" --quiet || true
       '';
     };
+
+    systemd.user = {
+      services = {
+        swayosd-server = {
+          Unit = {
+            Description = "SwayOSD server";
+            StartLimitIntervalSec = 0;
+          };
+          Service = {
+            ExecStart = "${swayosd}/bin/swayosd-server";
+            Restart = "on-failure";
+            RestartSec = 1;
+          };
+        };
+
+        swayosd-watchdog = {
+          Unit.Description = "Watchdog de SwayOSD";
+          Service = {
+            Type = "oneshot";
+            ExecStart = "${cfg.localPath}/config/sway/scripts/swayosd_watchdog.sh";
+          };
+        };
+      };
+
+      timers.swayosd-watchdog = {
+        Unit.Description = "Comprobar la respuesta de SwayOSD";
+        Timer = {
+          OnBootSec = "20s";
+          OnUnitActiveSec = "10s";
+          AccuracySec = "2s";
+          Unit = "swayosd-watchdog.service";
+        };
+        Install.WantedBy = [ "timers.target" ];
+      };
+    };
   };
 }

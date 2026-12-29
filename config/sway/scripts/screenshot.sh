@@ -25,4 +25,5 @@ case "${1:-full}" in
     ;;
 esac
 
-swayosd-client --custom-message 'Captura guardada' --custom-icon camera-photo-symbolic || true
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+"$SCRIPT_DIR/osd-client.sh" --custom-message 'Captura guardada' --custom-icon camera-photo-symbolic || true
