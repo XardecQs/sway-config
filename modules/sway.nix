@@ -74,7 +74,7 @@ in
         pkgs.zenity
 
         (pkgs.writeShellScriptBin "kdeconnect-sync" ''
-          exec ${pkgs.python3}/bin/python3 "$HOME/.config/sway/scripts/kdeconnect_sync.py" "$@"
+          exec ${pkgs.python3}/bin/python3 "$HOME/.config/sway/scripts/daemons/kdeconnect_sync.py" "$@"
         '')
       ];
 
@@ -100,7 +100,7 @@ in
       };
 
       activation.kdeconnectSync = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        ${pkgs.python3}/bin/python3 "${cfg.localPath}/config/sway/scripts/kdeconnect_sync.py" --quiet || true
+        ${pkgs.python3}/bin/python3 "${cfg.localPath}/config/sway/scripts/daemons/kdeconnect_sync.py" --quiet || true
       '';
     };
 
@@ -146,7 +146,7 @@ in
           Unit.Description = "Watchdog de SwayOSD";
           Service = {
             Type = "oneshot";
-            ExecStart = "${cfg.localPath}/config/sway/scripts/swayosd_watchdog.sh";
+            ExecStart = "${cfg.localPath}/config/sway/scripts/helpers/swayosd_watchdog.sh";
           };
         };
 

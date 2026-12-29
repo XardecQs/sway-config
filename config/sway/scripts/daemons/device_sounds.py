@@ -15,7 +15,7 @@ STATE_HOME = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local/state")
 LOCK_FILE = STATE_HOME / "sway-device-sounds.lock"
 UDEVADM = shutil.which("udevadm") or "/run/current-system/sw/bin/udevadm"
 SCRIPT_DIR = Path(__file__).resolve().parent
-SOUND_SCRIPT = SCRIPT_DIR / "ui-sound.sh"
+SOUND_SCRIPT = SCRIPT_DIR.parent / "helpers/ui-sound.sh"
 
 
 class Logger:

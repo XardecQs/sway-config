@@ -27,7 +27,7 @@ LOCK_FILE = STATE_HOME / "sway-gamepad.lock"
 
 SWAYMSG = shutil.which("swaymsg") or "/run/current-system/sw/bin/swaymsg"
 WPCTL = shutil.which("wpctl") or "/run/current-system/sw/bin/wpctl"
-OSD_CLIENT = Path(__file__).resolve().with_name("osd-client.sh")
+OSD_CLIENT = Path(__file__).resolve().parent.parent / "helpers/osd-client.sh"
 SWAYOSD_CLIENT = (
     str(OSD_CLIENT) if OSD_CLIENT.exists() else shutil.which("swayosd-client")
 )

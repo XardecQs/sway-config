@@ -71,8 +71,8 @@
   "backlight": {
     "device": "intel_backlight",
     "format": "\uf185\u2002{percent}%",
-    "on-scroll-up": "~/.config/sway/scripts/brightness.sh up",
-    "on-scroll-down": "~/.config/sway/scripts/brightness.sh down",
+    "on-scroll-up": "~/.config/sway/scripts/actions/brightness.sh up",
+    "on-scroll-down": "~/.config/sway/scripts/actions/brightness.sh down",
     "tooltip": false
   },
 
@@ -89,8 +89,8 @@
       "default": ["\uf026", "\uf027", "\uf028"]
     },
     "scroll-step": 6.25,
-    "on-scroll-up": "~/.config/sway/scripts/osd-client.sh --output-volume raise",
-    "on-scroll-down": "~/.config/sway/scripts/osd-client.sh --output-volume lower",
+    "on-scroll-up": "~/.config/sway/scripts/helpers/osd-client.sh --output-volume raise",
+    "on-scroll-down": "~/.config/sway/scripts/helpers/osd-client.sh --output-volume lower",
     "on-click": "pavucontrol"
   },
 
@@ -125,7 +125,7 @@
     "format": "\u23fb",
     "tooltip": true,
     "tooltip-format": "Salir de Sway",
-    "on-click": "swaynag -t warning -m '¿Quieres salir de sway?' -B 'Sí' '~/.config/sway/scripts/session-exit.sh'",
+    "on-click": "swaynag -t warning -m '¿Quieres salir de sway?' -B 'Sí' '~/.config/sway/scripts/actions/session-exit.sh'",
     "interval": 86400
   },
 

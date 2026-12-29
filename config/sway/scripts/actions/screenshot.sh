@@ -26,5 +26,5 @@ case "${1:-full}" in
 esac
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-"$SCRIPT_DIR/ui-sound.sh" screen-capture.ogg >/dev/null 2>&1 &
-"$SCRIPT_DIR/osd-client.sh" --custom-message 'Captura guardada' --custom-icon camera-photo-symbolic || true
+"$SCRIPT_DIR/../helpers/ui-sound.sh" screen-capture.ogg >/dev/null 2>&1 &
+"$SCRIPT_DIR/../helpers/osd-client.sh" --custom-message 'Captura guardada' --custom-icon camera-photo-symbolic || true

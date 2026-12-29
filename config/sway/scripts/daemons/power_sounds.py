@@ -16,7 +16,7 @@ LOCK_FILE = STATE_HOME / "sway-power-sounds.lock"
 POWER_DIR = Path("/sys/class/power_supply")
 POLL_INTERVAL = 1.0
 SCRIPT_DIR = Path(__file__).resolve().parent
-SOUND_SCRIPT = SCRIPT_DIR / "ui-sound.sh"
+SOUND_SCRIPT = SCRIPT_DIR.parent / "helpers/ui-sound.sh"
 
 
 class Logger:

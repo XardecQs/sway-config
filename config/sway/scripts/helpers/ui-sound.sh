@@ -20,7 +20,7 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 candidates=(
   "$DATA_HOME/sounds/modern-minimal-ui-sounds/stereo/$sound"
-  "$SCRIPT_DIR/../../../assets/sounds/modern-minimal-ui-sounds/stereo/$sound"
+  "$SCRIPT_DIR/../../../../assets/sounds/modern-minimal-ui-sounds/stereo/$sound"
 )
 
 for dir in ${XDG_DATA_DIRS:-/usr/local/share:/usr/share}; do

@@ -6,10 +6,10 @@ direction="${1:-}"
 
 case "$direction" in
   up)
-    exec "$SCRIPT_DIR/osd-client.sh" --brightness raise
+    exec "$SCRIPT_DIR/../helpers/osd-client.sh" --brightness raise
     ;;
   down)
-    exec "$SCRIPT_DIR/osd-client.sh" --brightness lower
+    exec "$SCRIPT_DIR/../helpers/osd-client.sh" --brightness lower
     ;;
   *)
     printf 'Uso: %s [up|down]\n' "$0" >&2
