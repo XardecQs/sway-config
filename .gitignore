@@ -3,4 +3,5 @@
 .direnv/
 __pycache__/
 *.pyc
+*.bk
 /referencia/
