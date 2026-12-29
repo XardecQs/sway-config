@@ -53,11 +53,19 @@ in
         ".config/swayosd".source = config.lib.file.mkOutOfStoreSymlink "${cfg.localPath}/config/swayosd";
 
         ".config/waybar".source = config.lib.file.mkOutOfStoreSymlink "${cfg.localPath}/config/waybar";
+
+        ".local/share/sounds/modern-minimal-ui-sounds".source =
+          config.lib.file.mkOutOfStoreSymlink "${cfg.localPath}/assets/sounds/modern-minimal-ui-sounds";
       };
 
       activation.kdeconnectSync = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         ${pkgs.python3}/bin/python3 "${cfg.localPath}/config/sway/scripts/kdeconnect_sync.py" --quiet || true
       '';
+    };
+
+    dconf.settings."org/gnome/desktop/sound" = {
+      event-sounds = true;
+      theme-name = "modern-minimal-ui-sounds";
     };
 
     systemd.user = {

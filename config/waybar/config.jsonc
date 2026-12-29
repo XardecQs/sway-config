@@ -125,7 +125,7 @@
     "format": "\u23fb",
     "tooltip": true,
     "tooltip-format": "Salir de Sway",
-    "on-click": "swaynag -t warning -m '¿Quieres salir de sway?' -B 'Sí' 'swaymsg exit'",
+    "on-click": "swaynag -t warning -m '¿Quieres salir de sway?' -B 'Sí' '~/.config/sway/scripts/session-exit.sh'",
     "interval": 86400
   },
 
