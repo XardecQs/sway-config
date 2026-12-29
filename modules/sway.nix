@@ -14,12 +14,15 @@ let
     buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.dav1d ];
   });
 
-  # swayosd 0.3.1 calcula el margen del texto con la anchura del icono en
-  # realize; en el primer OSD esa anchura aún es 0 y el texto queda descentrado.
+  # swayosd 0.3.1 calcula el margen del texto en realize usando la anchura del
+  # icono; en el primer OSD esa anchura aún es 0 y el texto queda descentrado.
+  # Fijamos el margen al construir el label y forzamos el tamaño del icono.
   swayosd = pkgs.swayosd.overrideAttrs (old: {
     postPatch = (old.postPatch or "") + ''
       substituteInPlace src/server/osd_window.rs \
-        --replace-fail 'icon.allocation().width()' 'ICON_SIZE'
+        --replace-fail 'icon.allocation().width()' 'ICON_SIZE' \
+        --replace-fail 'let box_spacing = self.container.spacing();' 'let box_spacing = self.container.spacing(); label.set_margin_end(ICON_SIZE + box_spacing);' \
+        --replace-fail '..set_pixel_size(ICON_SIZE);' '..set_pixel_size(ICON_SIZE); ..set_size_request(ICON_SIZE, ICON_SIZE);'
     '';
   });
 in
